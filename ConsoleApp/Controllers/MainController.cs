@@ -5,15 +5,16 @@ namespace ConsoleApp.Controllers
     internal class MainController
     {
         private readonly MainView _mainView;
+        private readonly StudentController _studentController;
 
         public MainController()
         {
             _mainView = new MainView();
+            _studentController = new StudentController();
         }
 
         public void Run()
         {
-            string mainMenuUserChoice = _mainView.ShowMenu();
 
             while (true)
             {
@@ -22,6 +23,9 @@ namespace ConsoleApp.Controllers
                 switch (mainMenuUserChoice)
                 {
                     case "Students":
+
+                        _studentController.Run();
+
                         break;
                     case "Employees":
                         break;
