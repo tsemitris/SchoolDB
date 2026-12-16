@@ -10,8 +10,16 @@ namespace ConsoleApp.Services
             using SchoolDBContext context = new SchoolDBContext();
             
             return context.Students.ToList();
-    }
-}
+        }
+
+        public List<Student> GetStundetsSortedBy(Func<Student, object> orderBy, bool descending = false)
+        {
+            using SchoolDBContext context = new SchoolDBContext();
+
+            return descending
+                ? context.Students.OrderByDescending(orderBy).ToList()
+                : context.Students.OrderBy(orderBy).ToList();
+        }
 
         public List<Class> GetClasses()
         {
