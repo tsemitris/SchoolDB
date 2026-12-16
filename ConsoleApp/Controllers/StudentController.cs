@@ -1,5 +1,7 @@
-﻿using ConsoleApp.Services;
+﻿using ConsoleApp.Models;
+using ConsoleApp.Services;
 using ConsoleApp.Views;
+using Spectre.Console;
 
 namespace ConsoleApp.Controllers
 {
@@ -8,7 +10,7 @@ namespace ConsoleApp.Controllers
         private readonly StudentView _studentView;
         private readonly StudentService _studentService;
 
-        public  StudentController()
+        public StudentController()
         {
             _studentView = new StudentView();
             _studentService = new StudentService();
@@ -19,21 +21,64 @@ namespace ConsoleApp.Controllers
 
             while (true)
             {
+                AnsiConsole.Clear();
                 string userChoice = _studentView.ShowMenu();
 
                 switch (userChoice)
                 {
-                    case "All students":
-
-                        _studentView.OrderByMenu();
-
-                        break;
                     case "Add student":
                         break;
+                    case "All students":
+
+                        string orderByUserInput = _studentView.ShowSortByMenu();
+
+                        switch (orderByUserInput)
+                        {
+                            case "Surname":
+                                OrderByChoice(s => s.FirstName);
+
+                                break;
+                            case "Last name":
+                                OrderByChoice(s => s.LastName);
+
+                                break;
+                            default:
+                                break;
+                        }
+
+                        break
                     default:
                         return;
                 }
             }
+        }
+
+        private void OrderByChoice(Func<Student, object> orderBy)
+        {
+            string sortingDirectionUserInput = _studentView.ShowSortDirectionMenu();
+            List<Student> studentsList;
+            List<Class> classes;
+
+
+            switch (sortingDirectionUserInput)
+            {
+                case "Descending (Ö-A)":
+                    classes = _studentService.GetClasses();
+                    studentsList = _studentService.GetStundetsSortedBy(orderBy, true);
+
+                    _studentView.ShowStudentTable(studentsList, classes);
+                    break;
+
+                case "Ascending (A-Ö)":
+                    classes = _studentService.GetClasses();
+                    studentsList = _studentService.GetStundetsSortedBy(orderBy);
+
+                    _studentView.ShowStudentTable(studentsList, classes);
+                    break;
+                default:
+                    break;
+            }
+
         }
 
 
