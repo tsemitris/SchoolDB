@@ -9,7 +9,6 @@ namespace ConsoleApp.Views
             return AnsiConsole.Prompt(
             new SelectionPrompt<string>()
                 .Title("Admin portal")
-                //.HighlightStyle(new Style(Color.White, Decoration.Bold))
                 .HighlightStyle(new Style(Color.White, Color.Black, Decoration.Bold))
                 .UseConverter(choice => choice switch
                 {
