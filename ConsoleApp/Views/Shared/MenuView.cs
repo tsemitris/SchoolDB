@@ -5,7 +5,7 @@ namespace ConsoleApp.Views.Shared
 {
     internal class MenuView
     {
-        public static string ShowMenu(string title, string[] choices)
+        public static string ShowMenu(string title, List<String> choices)
         {
             return AnsiConsole.Prompt(
             new SelectionPrompt<string>()
