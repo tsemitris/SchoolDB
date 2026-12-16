@@ -43,7 +43,7 @@ namespace ConsoleApp.Views
 
             foreach (Student student in students)
             {
-                string studentClass = classes.Find(c => c.Id == student.ClassId)?.Name ?? "Unassign";
+                string studentClass = classes.FirstOrDefault(c => c.Id == student.ClassId)?.Name ?? "Unassign";
 
                 studentTable.AddRow(
                     $"{studentClass}",
