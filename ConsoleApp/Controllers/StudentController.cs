@@ -100,7 +100,7 @@ namespace ConsoleApp.Controllers
 
             switch(classUserInput)
             {
-                case "Go Back":
+                case "Go back":
                     break;
                 default:
                     List<Class> classes = _studentService.GetClasses();
