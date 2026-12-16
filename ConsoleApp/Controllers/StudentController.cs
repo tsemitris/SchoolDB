@@ -47,6 +47,19 @@ namespace ConsoleApp.Controllers
                         }
 
                         break;
+                    case "Class students":
+                        List<Class> classes = _studentService.GetClasses();
+                        List<String> choices = []; 
+
+                        foreach(Class schoolClass in classes)
+                        {
+                            choices.Add(schoolClass.Name); 
+                        }
+
+                        choices.Add("Go back");
+                        StudentsInClass(choices);
+
+                        break;
                     default:
                         return;
                 }
@@ -81,6 +94,24 @@ namespace ConsoleApp.Controllers
 
         }
 
+        private void StudentsInClass(List<String> choices)
+        {
+            string classUserInput = _studentView.ShowClassesMenu(choices);
 
+            switch(classUserInput)
+            {
+                case "Go Back":
+                    break;
+                default:
+                    List<Class> classes = _studentService.GetClasses();
+                    int schoolClass = classes.FirstOrDefault(c => c.Name == classUserInput)?.Id ?? 0;
+                    if (schoolClass == 0) break;
+
+                    List<Student> students = _studentService.GetStudentByClassId(schoolClass);
+                    _studentView.ShowStudentTable(students, classes);
+
+                    break;
+            }
+        }
     }
 }
