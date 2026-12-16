@@ -46,7 +46,7 @@ namespace ConsoleApp.Controllers
                                 break;
                         }
 
-                        break
+                        break;
                     default:
                         return;
                 }
