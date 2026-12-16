@@ -1,5 +1,5 @@
 ﻿using ConsoleApp.Models;
-﻿using ConsoleApp.Views.Shared;
+using ConsoleApp.Views.Shared;
 using Spectre.Console;
 
 namespace ConsoleApp.Views
