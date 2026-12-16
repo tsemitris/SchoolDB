@@ -17,6 +17,8 @@ namespace ConsoleApp.Controllers
 
             while (true)
             {
+                string mainMenuUserChoice = _mainView.ShowMenu();
+
                 switch (mainMenuUserChoice)
                 {
                     case "Students":
