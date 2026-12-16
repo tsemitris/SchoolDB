@@ -12,6 +12,13 @@ namespace ConsoleApp.Services
             return context.Students.ToList();
         }
 
+        public List<Student> GetStudentByClassId(int classId)
+        {
+            using SchoolDBContext context = new SchoolDBContext();
+
+            return context.Students.Where(s => s.ClassId == classId).ToList();
+        }
+
         public List<Student> GetStundetsSortedBy(Func<Student, object> orderBy, bool descending = false)
         {
             using SchoolDBContext context = new SchoolDBContext();
