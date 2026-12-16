@@ -104,10 +104,10 @@ namespace ConsoleApp.Controllers
                     break;
                 default:
                     List<Class> classes = _studentService.GetClasses();
-                    int schoolClass = classes.FirstOrDefault(c => c.Name == classUserInput)?.Id ?? 0;
-                    if (schoolClass == 0) break;
+                    Class? schoolClass = classes.FirstOrDefault(c => c.Name == classUserInput);
+                    if (schoolClass == null) break;
 
-                    List<Student> students = _studentService.GetStudentByClassId(schoolClass);
+                    List<Student> students = _studentService.GetStudentByClassId(schoolClass.Id);
                     _studentView.ShowStudentTable(students, classes);
 
                     break;
