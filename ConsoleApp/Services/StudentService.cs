@@ -1,6 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using ConsoleApp.Data;
+using ConsoleApp.Models;
 
 namespace ConsoleApp.Services
 {
@@ -11,5 +10,14 @@ namespace ConsoleApp.Services
             using SchoolDBContext context = new SchoolDBContext();
             
             return context.Students.ToList();
+    }
+}
+
+        public List<Class> GetClasses()
+        {
+            SchoolDBContext context = new SchoolDBContext();
+
+            return context.Classes.ToList();
+        }
     }
 }
