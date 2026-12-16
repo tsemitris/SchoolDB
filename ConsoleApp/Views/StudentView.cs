@@ -21,6 +21,11 @@ namespace ConsoleApp.Views
             return MenuView.ShowMenu("Admin portal \n[grey]How do you want to sort the students?[/]", ["Ascending (A-Ö)", "Descending (Ö-A)",  "Go back"]);
         }
 
+        public string ShowClassesMenu(List<String> choices)
+        {
+            return MenuView.ShowMenu("Admin portal \n[grey]Choose a class to view its students.[/]", choices);
+        }
+
         public void ShowStudentTable(List<Student> students, List<Class> classes)
         {
             var studentTable = new Table()
