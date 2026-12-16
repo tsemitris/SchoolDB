@@ -7,7 +7,7 @@ namespace ConsoleApp.Views
     {
         public string ShowMenu()
         {
-            return MenuView.ShowMenu("Admin portal", ["All students", "Add student", "Go back"]);
+            return MenuView.ShowMenu("Admin portal", ["Add student", "All students", "Go back"]);
         }
 
         public string ShowSortByMenu()
