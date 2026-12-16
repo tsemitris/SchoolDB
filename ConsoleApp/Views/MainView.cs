@@ -4,7 +4,7 @@ namespace ConsoleApp.Views
 {
     internal class MainView
     {
-        public string DisplayMainMenu()
+        public string ShowMenu()
         {
             return AnsiConsole.Prompt(
             new SelectionPrompt<string>()

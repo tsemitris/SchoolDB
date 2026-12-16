@@ -13,7 +13,7 @@ namespace ConsoleApp.Controllers
 
         public void Run()
         {
-            string mainMenuUserChoice = _mainView.DisplayMainMenu();
+            string mainMenuUserChoice = _mainView.ShowMenu();
 
             while (true)
             {
