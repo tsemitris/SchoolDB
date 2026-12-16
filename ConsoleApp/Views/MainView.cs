@@ -1,4 +1,4 @@
-﻿using Spectre.Console;
+﻿using ConsoleApp.Views.Shared;
 
 namespace ConsoleApp.Views
 {
@@ -6,18 +6,7 @@ namespace ConsoleApp.Views
     {
         public string ShowMenu()
         {
-            return AnsiConsole.Prompt(
-            new SelectionPrompt<string>()
-                .Title("Admin portal")
-                .HighlightStyle(new Style(Color.White, Color.Black, Decoration.Bold))
-                .UseConverter(choice => choice switch
-                {
-                    "Students" => "[grey]Students[/]",
-                    "Employees" => "[grey]Employees[/]",
-                    "Exit" => "[Red]Exit[/]",
-                    _ => choice
-                })
-                .AddChoices("Students", "Employees", "Exit"));
+            return MenuView.ShowMenu("Admin portal", ["Students", "Employees", "Exit"]);
         }
     }
 }
