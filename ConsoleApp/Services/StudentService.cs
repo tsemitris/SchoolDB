@@ -34,5 +34,13 @@ namespace ConsoleApp.Services
 
             return context.Classes.ToList();
         }
+
+        public bool AddStudent(Student newStudent)
+        {
+            using SchoolDBContext context = new SchoolDBContext();
+
+            context.Students.Add(newStudent);
+            return context.SaveChanges() > 0;
+        }
     }
 }
