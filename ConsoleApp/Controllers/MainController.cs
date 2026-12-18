@@ -31,7 +31,7 @@ namespace ConsoleApp.Controllers
                         break;
                     case "Employees":
 
-
+                        _employeeController.Run();
                         break;
                     default:
                         return;
