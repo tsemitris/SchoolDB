@@ -30,7 +30,7 @@ namespace ConsoleApp.Services
 
         public List<Class> GetClasses()
         {
-            SchoolDBContext context = new SchoolDBContext();
+            using SchoolDBContext context = new SchoolDBContext();
 
             return context.Classes.ToList();
         }
