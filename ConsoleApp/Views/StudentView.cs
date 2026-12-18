@@ -23,7 +23,7 @@ namespace ConsoleApp.Views
 
         public string ShowClassesMenu(List<String> choices)
         {
-            return MenuView.ShowMenu("Admin portal \n[grey]Choose a class to view its students.[/]", choices);
+            return MenuView.ShowMenu("[grey]Choose a class:[/]", choices);
         }
 
         public void ShowStudentTable(List<Student> students, List<Class> classes)
