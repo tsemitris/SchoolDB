@@ -112,6 +112,9 @@ namespace ConsoleApp.Controllers
         private void StudentsInClass(List<String> choices, List<Class> classes)
         {
             AnsiConsole.MarkupLine("Admin portal");
+
+            choices.Add("Go back");
+
             string classUserInput = _studentView.ShowClassesMenu(choices);
 
             switch (classUserInput)
@@ -119,8 +122,7 @@ namespace ConsoleApp.Controllers
                 case "Go back":
                     break;
                 default:
-                    Class? schoolClass = classes.FirstOrDefault(c => c.Name == classUserInput);
-                    if (schoolClass == null) break;
+                    Class? schoolClass = classes.FirstOrDefault(c => c.Name == classUserInput)!;
 
                     List<Student> students = _studentService.GetStudentByClassId(schoolClass.Id);
                     _studentView.ShowStudentTable(students, classes);
