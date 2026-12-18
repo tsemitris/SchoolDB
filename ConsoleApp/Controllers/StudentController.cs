@@ -21,25 +21,42 @@ namespace ConsoleApp.Controllers
 
             while (true)
             {
-                AnsiConsole.Clear();
-                string userChoice = _studentView.ShowMenu();
+                List<Class> classesList = _studentService.GetClasses();
+                List<String> classesName = classesList.Select(c => c.Name).ToList();
 
+                AnsiConsole.Clear();
+
+                string userChoice = _studentView.ShowMenu();
                 switch (userChoice)
                 {
                     case "Add student":
+                        Student newStudent = _studentView.ShowNewStudentForm();
+
+                        // Add none option in the menu
+                        classesName.Add("None");
+                        // Display all the classes
+                        string classUserInput = _studentView.ShowClassesMenu(classesName); 
+
+                        // Get the class that user picked and add it to the array
+                        newStudent.ClassId = classesList.FirstOrDefault(c => c.Name == classUserInput)?.Id;
+
+                        // Add the user to db and return if the operation was success or not
+                        bool success = _studentService.AddStudent(newStudent);
+
+                        _studentView.ShowTaskResult(success, "Student");
+
                         break;
                     case "All students":
-
                         string orderByUserInput = _studentView.ShowSortByMenu();
 
                         switch (orderByUserInput)
                         {
                             case "Surname":
-                                OrderByChoice(s => s.FirstName);
+                                OrderByChoice(s => s.FirstName, classesList);
 
                                 break;
                             case "Last name":
-                                OrderByChoice(s => s.LastName);
+                                OrderByChoice(s => s.LastName, classesList);
 
                                 break;
                             default:
@@ -48,16 +65,8 @@ namespace ConsoleApp.Controllers
 
                         break;
                     case "Class students":
-                        List<Class> classes = _studentService.GetClasses();
-                        List<String> choices = []; 
-
-                        foreach(Class schoolClass in classes)
-                        {
-                            choices.Add(schoolClass.Name); 
-                        }
-
-                        choices.Add("Go back");
-                        StudentsInClass(choices);
+                        classesName.Add("Go back");
+                        StudentsInClass(classesName, classesList);
 
                         break;
                     default:
@@ -66,24 +75,21 @@ namespace ConsoleApp.Controllers
             }
         }
 
-        private void OrderByChoice(Func<Student, object> orderBy)
+        private void OrderByChoice(Func<Student, object> orderBy, List<Class> classes)
         {
             string sortingDirectionUserInput = _studentView.ShowSortDirectionMenu();
             List<Student> studentsList;
-            List<Class> classes;
 
 
             switch (sortingDirectionUserInput)
             {
                 case "Descending (Ö-A)":
-                    classes = _studentService.GetClasses();
                     studentsList = _studentService.GetStundetsSortedBy(orderBy, true);
 
                     _studentView.ShowStudentTable(studentsList, classes);
                     break;
 
                 case "Ascending (A-Ö)":
-                    classes = _studentService.GetClasses();
                     studentsList = _studentService.GetStundetsSortedBy(orderBy);
 
                     _studentView.ShowStudentTable(studentsList, classes);
@@ -94,16 +100,16 @@ namespace ConsoleApp.Controllers
 
         }
 
-        private void StudentsInClass(List<String> choices)
+        private void StudentsInClass(List<String> choices, List<Class> classes)
         {
+            AnsiConsole.MarkupLine("Admin portal");
             string classUserInput = _studentView.ShowClassesMenu(choices);
 
-            switch(classUserInput)
+            switch (classUserInput)
             {
                 case "Go back":
                     break;
                 default:
-                    List<Class> classes = _studentService.GetClasses();
                     Class? schoolClass = classes.FirstOrDefault(c => c.Name == classUserInput);
                     if (schoolClass == null) break;
 
