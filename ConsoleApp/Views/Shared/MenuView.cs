@@ -13,7 +13,7 @@ namespace ConsoleApp.Views.Shared
                 .HighlightStyle(new Style(Color.White, Color.Black, Decoration.Bold))
                 .UseConverter(choice => choice switch
                 {
-                    "Go back" or "Exit" => $"[Red]{choice}[/]",
+                    "Go back" or "Exit" or "None" => $"[Red]{choice}[/]",
                     _ => $"[grey]{choice}[/]"
                 })
                 .AddChoices(choices));
