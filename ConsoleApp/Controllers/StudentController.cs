@@ -74,7 +74,7 @@ namespace ConsoleApp.Controllers
 
                         break;
                     case "Class students":
-                        classesName.Add("Go back");
+                        
                         StudentsInClass(classesName, classesList);
 
                         break;
