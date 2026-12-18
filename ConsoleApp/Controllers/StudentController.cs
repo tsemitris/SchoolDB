@@ -22,10 +22,18 @@ namespace ConsoleApp.Controllers
 
             while (true)
             {
-                List<Class> classesList = _studentService.GetClasses();
+                AnsiConsole.Clear();
+
+                List<Class> classesList = new();
+
+                AnsiConsole.Status()
+                    .Start("Loading students...", ctx =>
+                    {
+                        classesList = _studentService.GetClasses();
+                    });
+
                 List<String> classesName = classesList.Select(c => c.Name).ToList();
 
-                AnsiConsole.Clear();
 
                 string userChoice = _studentView.ShowMenu();
                 switch (userChoice)
