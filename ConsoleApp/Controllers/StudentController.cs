@@ -1,6 +1,7 @@
 ﻿using ConsoleApp.Models;
 using ConsoleApp.Services;
 using ConsoleApp.Views;
+using ConsoleApp.Views.Shared;
 using Spectre.Console;
 
 namespace ConsoleApp.Controllers
@@ -43,7 +44,7 @@ namespace ConsoleApp.Controllers
                         // Add the user to db and return if the operation was success or not
                         bool success = _studentService.AddStudent(newStudent);
 
-                        _studentView.ShowTaskResult(success, "Student");
+                        TaskResult.ShowTaskResult(success, "Student");
 
                         break;
                     case "All students":
