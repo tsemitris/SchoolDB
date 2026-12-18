@@ -6,11 +6,13 @@ namespace ConsoleApp.Controllers
     {
         private readonly MainView _mainView;
         private readonly StudentController _studentController;
+        private readonly EmployeeController _employeeController;
 
         public MainController()
         {
             _mainView = new MainView();
             _studentController = new StudentController();
+            _employeeController = new EmployeeController();
         }
 
         public void Run()
@@ -28,6 +30,8 @@ namespace ConsoleApp.Controllers
 
                         break;
                     case "Employees":
+
+
                         break;
                     default:
                         return;
